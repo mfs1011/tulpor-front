@@ -2,34 +2,15 @@
     <div>
         <div class="flex flex-col md:flex-row sm:justify-between sm:items-start">
             <div class="flex flex-col gap-4">
-                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('finance') }}</div>
-                <div class="flex flex-col gap-1 sm:gap-0 sm:flex-row sm:items-center bg-white text-sm py-2 px-3 rounded-md">
-                    <div class="flex">
-                      <CreditCardIcon class="mr-1.5 size-6 flex-shrink-0 text-gray-500" aria-hidden="true"/>
-                      <p class="text-base sm:text-xl text-gray-500 mr-2">{{ $t('balance') }}: </p>
-                    </div>
-                    <div v-if="balanceStore.getBalance" class="flex gap-4 sm:ms-4 items-center">
-                        <p :class="[balanceStore.getBalance.usd < 0 && 'text-red-600', 'font-semibold text-base sm:text-xl text-[#000004D]']">{{ formatCurrency(balanceStore.getBalance.usd) }} <span class="font-normal text-base">USD</span></p>
-                        <span class="w-px h-4 bg-gray-500"></span>
-                        <p :class="[balanceStore.getBalance.uzs < 0 && 'text-red-600', 'font-semibold text-base sm:text-xl text-[#000004D]']">{{ formatCurrency(balanceStore.getBalance.uzs) }} <span class="font-normal text-base">UZS</span></p>
-                    </div>
-                </div>
+                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('openApplications') }}</div>
             </div>
             <div class="mt-4 md:mt-0 md:ml-4 flex justify-end flex-wrap gap-4 w-fit" v-if="userStore.isAdmin">
                 <div>
-                    <BaseButton @click="dialogStore.openDialog('addFinanceIncome')" color="green">
+                    <BaseButton @click="dialogStore.openDialog('addApplication')" color="green">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 fill-white stroke-2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
-                        {{ $t('addIncome') }}
-                    </BaseButton>
-                </div>
-                <div>
-                    <BaseButton @click="dialogStore.openDialog('addFinanceExpense')" color="green">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 fill-white stroke-2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                        </svg>
-                        {{ $t('addExpense') }}
+                        {{ $t('addApplication') }}
                     </BaseButton>
                 </div>
             </div>
@@ -73,7 +54,7 @@
         <!--Tab menu end-->
 
         <!--Tab content start-->
-        <FinanceList :is-income="selectedTab.value" @edit:finance="editFinance"/>
+        <ApplicationList :is-important="selectedTab.value"/>
         <!--Tab content end-->
     </div>
 </template>
@@ -81,45 +62,36 @@
 <script setup>
 import {onMounted, ref} from "vue";
 import {useDialogStore} from "@/stores/dialog.js";
-import {CreditCardIcon, ArrowDownIcon, ArrowUpIcon} from '@heroicons/vue/24/outline'
-import FinanceList from "@/components/lists/FinanceList.vue";
+import {ArrowDownIcon, ArrowUpIcon} from '@heroicons/vue/24/outline'
 import BaseButton from "@/components/UI/BaseButton.vue";
-import {useFinanceStore} from "@/stores/modules/finance.js";
-import {useBalanceStore} from "@/stores/modules/balance.js";
-import {formatCurrency} from "@/helpers/formatData.js";
-import {useCurrencyStore} from "@/stores/modules/currency.js";
+import {useApplicationStore} from "@/stores/modules/application.js";
 import {useLoaderStore} from "@/stores/loader.js";
 import {useToast} from "vue-toastification";
 import {useI18n} from "vue-i18n";
 import {useUserStore} from "@/stores/modules/user.js";
+import ApplicationList from "@/components/lists/ApplicationList.vue";
+import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 
-const financeStore = useFinanceStore()
-const balanceStore = useBalanceStore()
+const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
 const userStore = useUserStore()
-const currencyStore = useCurrencyStore()
+const packagingTypeStore = usePackagingTypeStore()
 const loaderStore = useLoaderStore()
 const toast = useToast()
 const { t } = useI18n()
 
 const tabs = [
-    { id: 1, name: 'income', value: true, icon: ArrowDownIcon },
-    { id: 0, name: 'expense', value: false, icon: ArrowUpIcon },
+    { id: 1, name: 'noMore24', value: true, icon: ArrowDownIcon },
+    { id: 0, name: 'more24', value: false, icon: ArrowUpIcon },
 ]
 
 const selectedTab = ref(tabs[0])
 
-const editFinance = (page) => {
-    financeStore.fetchFinances({page: page, isIncome: selectedTab.value.value})
-    balanceStore.fetchBalance()
-}
-
 onMounted(async() => {
     loaderStore.showLoader()
     try {
-        await financeStore.fetchFinances({page: 1, isIncome: selectedTab.value.value})
-        await balanceStore.fetchBalance()
-        await currencyStore.fetchCurrencies({page: 1})
+        await applicationStore.fetchApplications({page: 1, isImportant: selectedTab.value.value})
+        await packagingTypeStore.fetchPackagingTypes()
     } catch {
         toast.error(t('errorGet'))
     } finally {

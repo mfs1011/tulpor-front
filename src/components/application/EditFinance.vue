@@ -66,7 +66,7 @@ import BaseSelectUnit from "@/components/UI/BaseSelectUnit.vue";
 import BaseDatePicker from "@/components/UI/BaseDatePicker.vue";
 import {formatDate, formatTime} from "@/helpers/formatData.js";
 import {useCurrencyStore} from "@/stores/modules/currency.js";
-import {useFinanceStore} from "@/stores/modules/finance.js";
+import {useApplicationStore} from "@/stores/modules/application.js";
 import {getMask} from "@/helpers/maskCurrency.js";
 import useMaska from "@/composable/useMaska.js";
 
@@ -77,7 +77,7 @@ defineProps({
     }
 })
 
-const financeStore = useFinanceStore()
+const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
 const currencyStore = useCurrencyStore()
 const toast = useToast()

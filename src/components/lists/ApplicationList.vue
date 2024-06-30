@@ -32,10 +32,10 @@
             <DisclosurePanel class="pt-8 pb-3">
                 <div class="grid md:grid-cols-3 gap-5">
                     <BaseSelect
-                        v-model="filterProps.currency"
-                        :label="$t('currency')"
-                        :options="currencyStore.getCurrencies.models"
-                        @update:modelValue="searchByCurrency"
+                        v-model="filterProps.packagingType"
+                        :label="$t('packagingType')"
+                        :options="packagingTypeStore.getPackagingTypes.models"
+                        @update:modelValue="searchByPackagingType"
                     />
                     <BaseDatePicker
                         v-model="filterProps.periodFrom"
@@ -58,7 +58,7 @@
         <div class="-mx-5 -my-2 overflow-x-auto">
             <div class="inline-block min-w-full py-2 align-middle sm:px-5">
                 <div
-                    v-if="financeStore.getFinances.totalItems"
+                    v-if="applicationStore.getApplications.totalItems"
                     class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg"
                 >
                     <table ref="financeTableRef" class="min-w-full divide-y divide-gray-300">
@@ -66,8 +66,11 @@
                         <tr>
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">#</th>
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('name') }}</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('sum') }}</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('currency') }}</th>
+                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('description') }}</th>
+                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('volume') }}</th>
+                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('weight') }}</th>
+                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('loadNumber') }}</th>
+                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('packagingType') }}</th>
                             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('date') }}</th>
                             <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                                 <span class="sr-only"></span>
@@ -76,16 +79,19 @@
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
                             <tr
-                                v-for="(finance, index) in financeStore.getFinances.models"
-                                :key="finance.id"
+                                v-for="(application, index) in applicationStore.getApplications.models"
+                                :key="application.id"
                             >
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ index + 1 }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ finance.name }}</td>
-                                <td :class="['whitespace-nowrap px-3 py-4 text-sm', finance.isIncome ? 'text-green-500' : 'text-red-500']">{{ formatCurrency(finance.sum) }}</td>
-                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ finance.currency.name }}</td>
-                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ formatDate(finance.createdAt) + " " + formatTime(finance.createdAt) }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.name }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.description }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.volume }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.weight }} {{ $t('kg') }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.loadNumber }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $t(application.packagingType.name) }}</td>
+                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ formatDateWithTime(application.createdAt) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-3 pr-4 flex justify-end gap-2 text-sm sm:pr-6">
-                                    <button v-if="userStore.isAdmin" class="group" @click="editFinance(finance.id)">
+                                    <button v-if="userStore.isAdmin" class="group" @click="editFinance(application.id)">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-green-500 group-hover:text-green-600">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
                                         </svg>
@@ -96,24 +102,6 @@
                     </table>
                 </div>
                 <div v-else class="text-center text-sm mt-2 text-gray-500">{{ $t('noInformation')}}</div>
-
-                <div class="flex justify-end py-4">
-                    <div class="flex gap-4">
-                        <div class="text-right">
-                            <div>{{ formatCurrency(financeStore.getFinances.totalUsd) }} <span class="text-xs">USD</span></div>
-                            <div class="text-xs">
-                                ( {{ formatCurrency(financeStore.getFinances.totalUsd * currencyRateStore.getCurrencyRate.usdToUzs) }}<span class="text-[8px]"> UZS</span> )
-                            </div>
-                        </div>
-                        <div class="h-full w-px bg-gray-400"></div>
-                        <div class="text-left">
-                            <div>{{ formatCurrency(financeStore.getFinances.totalUzs) }} <span class="text-xs">UZS</span></div>
-                            <div class="text-xs">
-                                ( {{ formatCurrency(financeStore.getFinances.totalUzs / currencyRateStore.getCurrencyRate.usdToUzs) }}<span class="text-[8px]"> USD</span> )
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div v-if="totalPageCount > 1" class="px-5 pt-3 sticky left-0">
                 <PaginationComponent v-model="page" :total-pages="totalPageCount"/>
@@ -125,106 +113,92 @@
 <script setup>
 
 import {Disclosure, DisclosureButton, DisclosurePanel} from "@headlessui/vue";
-import {computed, onMounted, reactive, ref, watch} from "vue";
-import {useFinanceStore} from "@/stores/modules/finance.js";
+import {computed, reactive, ref, watch} from "vue";
+import {useApplicationStore} from "@/stores/modules/application.js";
 import BaseDatePicker from "@/components/UI/BaseDatePicker.vue";
-import {formatCurrency, formatDate, formatDateWithTime, formatTime} from "@/helpers/formatData.js";
-import {useCurrencyStore} from "@/stores/modules/currency.js";
+import {formatDateWithTime} from "@/helpers/formatData.js";
 import BaseSelect from "@/components/UI/BaseSelect.vue";
 import PaginationComponent from "@/components/UI/PaginationComponent.vue";
 import {useI18n} from "vue-i18n";
 import {useDialogStore} from "@/stores/dialog.js";
-import {useCurrencyRateStore} from "@/stores/modules/currencyRate.js";
 import {useUserStore} from "@/stores/modules/user.js";
 import {exportToExcel} from "@/helpers/exportToExcel.js";
 import useMaska from "@/composable/useMaska.js";
+import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 
-const currencyStore = useCurrencyStore()
-const currencyRateStore = useCurrencyRateStore()
-const financeStore = useFinanceStore()
+const applicationStore = useApplicationStore()
+const packagingTypeStore = usePackagingTypeStore()
 const dialogStore = useDialogStore()
 const userStore = useUserStore()
 const { t } = useI18n()
 const financeTableRef = ref()
 const { dateMask } = useMaska()
 
-const emit = defineEmits(['edit:finance'])
-
 const props = defineProps({
-    isIncome: {
+    isImportant: {
         type: Boolean,
         default: true
     }
 })
 
 const page = ref(1)
-const totalPageCount = computed(() => Math.ceil(financeStore.getFinances.totalItems / 20))
+const totalPageCount = computed(() => Math.ceil(applicationStore.getApplications.totalItems / 20))
 
 const filterProps = reactive({
     page: 1,
     name: '',
-    currency: '',
+    packagingType: '',
     periodFrom: '',
     periodTo: '',
-    isIncome: true
+    isImportant: true
 })
 
 const clear = () => {
     page.value = 1
-    filterProps.name = filterProps.currency = filterProps.periodFrom = filterProps.periodTo = ''
-    financeStore.fetchFinances(filterProps)
+    filterProps.name = filterProps.packagingType = filterProps.periodFrom = filterProps.periodTo = ''
+    applicationStore.fetchApplications(filterProps)
 }
 
 const searchByName = () => {
     page.value = 1
-    financeStore.fetchFinances(filterProps)
+    applicationStore.fetchApplications(filterProps)
 }
 
-const searchByCurrency = (currencyId) => {
+const searchByPackagingType = (packagingTypeId) => {
     page.value = 1
-    const parts = currencyId.split('/');
-    financeStore.fetchFinances({...filterProps, currency: parts[parts.length - 1]})
+    const parts = packagingTypeId.split('/');
+    applicationStore.fetchApplications({...filterProps, packagingType: parts[parts.length - 1]})
 }
 
 const updateDate = () => {
     page.value = 1
-    financeStore.fetchFinances(filterProps)
+    applicationStore.fetchApplications(filterProps)
 }
 const editFinance = async financeId => {
-    await financeStore.fetchFinance(financeId)
-
-    if (props.isIncome) {
-        await dialogStore.openDialog('editFinanceIncome')
-    } else {
-        await dialogStore.openDialog('editFinanceExpense')
-    }
+    await applicationStore.fetchApplication(financeId)
 }
 
-watch(() => props.isIncome, newVal => {
-    filterProps.isIncome = newVal
-    financeStore.fetchFinances(filterProps)
+watch(() => props.isImportant, newVal => {
+    filterProps.isImportant = newVal
+    applicationStore.fetchApplications(filterProps)
 })
 
 watch(() => page.value, () => {
-    financeStore.fetchFinances({...filterProps, page: page.value})
+    applicationStore.fetchApplications({...filterProps, page: page.value})
 })
 
 watch(() => dialogStore.isOpenDialog, newVal => {
     if(!newVal) {
-        emit('edit:finance', page.value)
+        applicationStore.fetchApplications({page: page.value, isImportant: true})
     }
 })
 
 const exportXLS = () => {
-    const filename = props.isIncome ? t('income') : t('expense')
+    const filename = props.isResponse ? t('income') : t('expense')
     if (financeTableRef.value) {
         exportToExcel(filename, financeTableRef.value)
     }
 }
-
-onMounted(() => {
-    currencyRateStore.fetchCurrencyRate()
-})
 </script>
 
 <style scoped>

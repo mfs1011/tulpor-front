@@ -104,5 +104,16 @@
   "editFinanceExpense": "Change expense",
   "minIntValue": "Minimum value that can be entered:",
   "maxIntValue": "Maximum value that can be entered:",
-  "maxStrValue": "Maximum number of characters you can enter:"
+  "maxStrValue": "Maximum number of characters you can enter:",
+  "weight": "Weight",
+  "loadNumber": "Load number",
+  "packagingType": "Packaging type",
+  "more24": "More than 24 hours",
+  "noMore24": "No more than 24 hours",
+  "openApplications": "Open applications",
+  "closedApplications": "Closed applications",
+  "addApplication": "Add application",
+  "bag": "Bag",
+  "notebook": "Notebook",
+  "box": "Box"
 }

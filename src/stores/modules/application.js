@@ -1,0 +1,69 @@
+import {defineStore} from "pinia";
+import {computed, reactive} from "vue";
+import axios from "@/services/axios.js";
+
+export const useApplicationStore = defineStore('applicationStore', () => {
+    const state = reactive({
+        applications: {
+            models: [],
+            totalItems: 0
+        },
+        application: {
+            name: null,
+            sum: null,
+            currency: {
+                id: null,
+                name: null
+            },
+            isIncome: null,
+            createdAt: null
+        }
+    })
+
+    const fetchApplications = async (filterProps = {}) => {
+        let applicationUrl = ''
+
+        if (filterProps.name) {
+            applicationUrl += '&name=' + filterProps.name
+        }
+
+        if (filterProps.packagingType) {
+            applicationUrl += '&packagingType=' + filterProps.packagingType
+        }
+
+        if (filterProps.periodFrom) {
+            applicationUrl += '&from=' + filterProps.periodFrom;
+        }
+
+        if (filterProps.periodTo) {
+            applicationUrl += '&to=' + filterProps.periodTo;
+        }
+
+        if (filterProps.isImportant !== null) {
+            applicationUrl += '&isImportant=' + filterProps.isImportant;
+        }
+
+        await axios.get('/applications?page=' + filterProps.page + applicationUrl)
+            .then(res => {
+                state.applications.models = res.data['hydra:member']
+                state.applications.totalItems = res.data['hydra:totalItems']
+
+            })
+    }
+
+    const fetchApplication = async (id) => await axios.get(`/applications/${id}`)
+        .then(res => state.application = res.data)
+
+    const editApplication = async (data) => await axios.put(`/applications/${data.id}`, data)
+
+    const pushApplication = async (data) => await axios.post(`/applications`, data)
+
+    return {
+        fetchApplications,
+        fetchApplication,
+        editApplication,
+        pushApplication,
+        getApplications: computed(() => state.applications),
+        getApplication: computed(() => state.application),
+    }
+})

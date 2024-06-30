@@ -25,27 +25,17 @@ const router = createRouter({
                 requiresAuth: true,
                 layout: defineAsyncComponent(() => import('@/layouts/MainLayout.vue'))
             },
-            redirect: { name: 'finance'},
+            redirect: { name: 'open_applications'},
             children: [
                 {
-                    path: 'materials',
-                    name: 'materials',
-                    component: () => import('@/components/warehouse/MaterialsComponent.vue')
+                    path: 'open_applications',
+                    name: 'open_applications',
+                    component: () => import('@/components/application/ApplicationComponent.vue')
                 },
                 {
-                    path: 'products',
-                    name: 'products',
-                    component: () => import('@/components/warehouse/ProductsComponent.vue')
-                },
-                {
-                    path: 'receipts',
-                    name: 'receipts',
-                    component: () => import('@/components/warehouse/ReceiptsComponent.vue')
-                },
-                {
-                    path: 'finance',
-                    name: 'finance',
-                    component: () => import('@/components/finance/FinanceComponent.vue')
+                    path: 'closed_applications',
+                    name: 'closed_applications',
+                    component: () => import('@/components/application/ApplicationComponent.vue')
                 },
                 {
                     path: 'logs',

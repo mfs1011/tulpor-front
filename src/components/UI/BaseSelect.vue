@@ -1,9 +1,9 @@
 <template>
     <Listbox as="div" v-model="selected">
-        <ListboxLabel class="block w-fit text-sm font-medium leading-6 text-gray-900">{{label}}</ListboxLabel>
+        <ListboxLabel class="block text-sm font-medium leading-6 text-gray-900">{{label}}</ListboxLabel>
         <div class="relative mt-2">
             <ListboxButton v-if="selected" class="relative w-full cursor-default rounded-md bg-white py-3 pl-3 pr-10 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
-                <span class="block truncate">{{ selected.name }}</span>
+                <span class="block truncate">{{ $t(selected.name) }}</span>
                 <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                     <ChevronUpDownIcon class="h-5 w-5 text-gray-400" aria-hidden="true" />
                 </span>
@@ -20,7 +20,7 @@
                         v-slot="{ active, selected }"
                     >
                         <li :class="[active ? 'bg-green-500 text-white' : 'text-gray-900', 'relative cursor-default select-none py-2 pl-3 pr-9']">
-                            <span :class="[selected ? 'font-semibold' : 'font-normal', 'block truncate']">{{ option.name }}</span>
+                            <span :class="[selected ? 'font-semibold' : 'font-normal', 'block truncate']">{{ $t(option.name) }}</span>
 
                             <span v-if="selected" :class="[active ? 'text-white' : 'text-green-600', 'absolute inset-y-0 right-0 flex items-center pr-4']">
                                 <CheckIcon class="h-5 w-5" aria-hidden="true" />
@@ -35,9 +35,9 @@
 </template>
 
 <script setup>
-import {reactive, watchEffect} from 'vue'
-import {Listbox, ListboxButton, ListboxLabel, ListboxOption, ListboxOptions} from '@headlessui/vue'
-import {CheckIcon, ChevronUpDownIcon} from '@heroicons/vue/20/solid'
+import {onMounted, ref, watch} from 'vue'
+import { Listbox, ListboxButton, ListboxLabel, ListboxOption, ListboxOptions } from '@headlessui/vue'
+import { CheckIcon, ChevronUpDownIcon } from '@heroicons/vue/20/solid'
 import {useI18n} from "vue-i18n"
 
 const props = defineProps({
@@ -54,25 +54,26 @@ const props = defineProps({
     errorMessage: String
 })
 
-const { t } = useI18n()
-const selected = reactive({name: t('choose')})
+const selected = ref({name: 'choose'})
 const emit = defineEmits(['update:modelValue'])
 
 const changeSelectItem = (option) => {
     emit('update:modelValue', option['@id'])
 }
-
-watchEffect(() => {
+onMounted(() => {
     if (props.modelValue) {
-        const foundOption = props.options.find(option => option['@id'] === props.modelValue)
-        if (foundOption) {
-            selected.name = foundOption.name
-        }
+        selected.value = props.options.find(option => option['@id'] === props.modelValue)
+    }
+})
+watch(() => props.modelValue, () => {
+    if (props.modelValue) {
+        selected.value = props.options.find(option => option['@id'] === props.modelValue)
     } else {
-        selected.name = t('choose')
+        selected.value = {name: 'choose'}
     }
 })
 </script>
 
 <style scoped>
+
 </style>

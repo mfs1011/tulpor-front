@@ -104,5 +104,16 @@
   "editFinanceExpense": "Chiqimni o'zgartirish",
   "minIntValue": "Kiritilishi mumkin bo'lgan minimal qiymat:",
   "maxIntValue": "Kiritilishi mumkin bo'lgan maksimal qiymat:",
-  "maxStrValue": "Kiritilishi mumkin bo'lgan maksimal belgilar soni:"
+  "maxStrValue": "Kiritilishi mumkin bo'lgan maksimal belgilar soni:",
+  "weight": "Og'irligi",
+  "loadNumber": "Yuklash raqami",
+  "packagingType": "Qadoqlash turi",
+  "more24": "24 soatdan ortiq",
+  "noMore24": "24 soatdan ortiq emas",
+  "openApplications": "Ochiq arizalar",
+  "closedApplications": "Yopiq arizalar",
+  "addApplication": "Ariza qo'shish",
+  "bag": "Sumka",
+  "notebook": "Daftar",
+  "box": "Quti"
 }

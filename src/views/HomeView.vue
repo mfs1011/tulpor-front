@@ -155,26 +155,6 @@
                     <div class="flex items-center ml-auto gap-x-4 lg:gap-x-6">
                         <LanguageSelect/>
 
-                        <Menu as="div" class="relative inline-block text-left">
-                            <div>
-                                <MenuButton class="text-gray-400 hover:text-gray-500 inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold">
-                                    <BellIcon class="h-6 w-6" aria-hidden="true" />
-                                    <span
-                                        v-if="notificationStore.getNotifications.models.length"
-                                        class="absolute h-[18px] min-w-[18px] flex justify-center items-center rounded-full bg-red-600 top-0.5 left-5 text-xs text-white overflow-hidden line-clamp-1 text-start px-1"
-                                    >
-                                        {{ notificationStore.getNotifications.totalItems }}
-                                    </span>
-                                </MenuButton>
-                            </div>
-
-                            <transition enter-active-class="transition ease-out duration-100" enter-from-class="transform opacity-0 scale-95" enter-to-class="transform opacity-100 scale-100" leave-active-class="transition ease-in duration-75" leave-from-class="transform opacity-100 scale-100" leave-to-class="transform opacity-0 scale-95">
-                                <MenuItems class="absolute right-0 z-10 mt-2 w-56 sm:w-96 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
-                                    <NotificationComponent/>
-                                </MenuItems>
-                            </transition>
-                        </Menu>
-
                         <!-- Separator -->
                         <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
 
@@ -207,17 +187,15 @@
 import { ref } from 'vue'
 import {
     Dialog,
-    DialogPanel, Disclosure, DisclosureButton, DisclosurePanel,
-    Menu, MenuButton, MenuItem, MenuItems,
+    DialogPanel,
+    Menu, MenuButton, MenuItems,
     TransitionChild,
     TransitionRoot,
 } from '@headlessui/vue'
 import {
     BanknotesIcon,
     Bars3Icon,
-    BellIcon,
     CommandLineIcon,
-    HomeIcon,
     ArrowLeftStartOnRectangleIcon,
     XMarkIcon,
     ChevronRightIcon
@@ -228,8 +206,6 @@ import {useRoute} from "vue-router";
 import UserAvatarFilled from "@/icons/UserAvatarFilled.vue";
 import LanguageSelect from "@/components/LanguageSelect.vue";
 import DialogComponent from "@/components/dialogs/DialogComponent.vue";
-import NotificationComponent from "@/components/NotificationComponent.vue";
-import {useNotificationStore} from "@/stores/modules/notification.js";
 import LoaderComponent from "@/components/LoaderComponent.vue";
 import {useUserStore} from "../stores/modules/user.js";
 
@@ -238,25 +214,8 @@ const userStore = useUserStore()
 const route = useRoute()
 
 const navigation = [
-    { name: 'finance', href: '/finance', icon: BanknotesIcon },
-    {
-        name: 'warehouse',
-        icon: HomeIcon,
-        children: [
-            {
-                name: 'materials',
-                href: '/materials'
-            },
-            {
-                name: 'products',
-                href: '/products'
-            },
-            {
-                name: 'receipts',
-                href: '/receipts'
-            },
-        ]
-    },
+    { name: 'openApplications', href: '/open_applications', icon: BanknotesIcon },
+    { name: 'closedApplications', href: '/closed_applications', icon: BanknotesIcon },
     { name: 'logs', href: '/logs', icon: CommandLineIcon },
 ]
 const selectedItem = ref(false)
@@ -266,7 +225,6 @@ const toggleSubItems = (name) => {
 }
 
 const sidebarOpen = ref(false)
-const notificationStore = useNotificationStore()
 </script>
 
 <style>

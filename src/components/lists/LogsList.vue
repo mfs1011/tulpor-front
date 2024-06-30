@@ -187,7 +187,7 @@ const departments = computed(() => [
     {'@id': '2', name: t('products')},
     {'@id': '3', name: t('sale')},
     {'@id': '4', name: t('receipts')},
-    {'@id': '5', name: t('finance')}
+    {'@id': '5', name: t('application')}
 ])
 
 const showDepartment = (number) => {
@@ -207,7 +207,7 @@ const showDepartment = (number) => {
             department = t('receipts')
             break
         case 5:
-            department = t('finance')
+            department = t('application')
             break
         default:
             department = ""

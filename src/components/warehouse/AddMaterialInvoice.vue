@@ -144,7 +144,7 @@ import {useMaterialInvoiceStore} from "@/stores/modules/materialInvoice.js";
 import BaseDatePicker from "@/components/UI/BaseDatePicker.vue";
 import {formatCurrency, formatDate} from "@/helpers/formatData.js";
 import {getMask} from "@/helpers/maskCurrency.js";
-import {useCurrencyRateStore} from "@/stores/modules/currencyRate.js";
+import {useCurrencyRateStore} from "@/stores/modules/packagingType.js";
 import {vMaska} from "maska/vue";
 import useMaska from "@/composable/useMaska.js";
 
