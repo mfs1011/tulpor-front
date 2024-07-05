@@ -43,6 +43,10 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             applicationUrl += '&isImportant=' + filterProps.isImportant;
         }
 
+        if (filterProps.isResponse) {
+            applicationUrl += '&isResponse=' + filterProps.isResponse;
+        }
+
         await axios.get('/applications?page=' + filterProps.page + applicationUrl)
             .then(res => {
                 state.applications.models = res.data['hydra:member']

@@ -48,6 +48,16 @@
                 />
             </div>
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
+                <input
+                    type="file"
+                    id="file-input"
+                    accept="image/*"
+                    multiple
+                    @change="uploadImages"
+                    class="block w-full rounded-md border-0 py-3 ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:leading-6"
+                />
+            </div>
+            <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
                     @click="createFinance"
                     color="green"
@@ -75,13 +85,16 @@ import {getMask} from "@/helpers/maskCurrency.js";
 import BaseSelect from "@/components/UI/BaseSelect.vue";
 import BaseTextArea from "@/components/UI/BaseTextArea.vue";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
+import {useMediaObjectStore} from "@/stores/modules/mediaObject.js";
 
 const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
 const packagingTypeStore = usePackagingTypeStore()
+const mediaObjectStore = useMediaObjectStore()
 const toast = useToast()
 const { t } = useI18n()
 const isLoading = ref(false)
+const pictures = ref([])
 
 const validationSchema = object({
     name: string().required(t('empty')).max(50, t('maxStrValue') + ' 50'),
@@ -103,12 +116,39 @@ const {value: weight} = useField('weight')
 const {value: loadNumber} = useField('loadNumber')
 const {value: packagingType} = useField('packagingType')
 
-const createFinance = handleSubmit(application => {
-    isLoading.value = true
-    application.volume = +application.volume.replaceAll(' ', '')
-    application.weight = +application.weight.replaceAll(' ', '')
+const uploadImages = (e) => {
+    const files = e.target.files;
 
-    applicationStore.pushApplication(application)
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const formData = new FormData();
+        formData.append('file', file);
+        pictures.value.push(formData);
+    }
+}
+
+const createFinance = handleSubmit(async application => {
+    isLoading.value = true
+
+    const applicationData = {
+        name: application.name,
+        description: application.description,
+        volume: +application.volume.replaceAll(' ', ''),
+        weight: +application.weight.replaceAll(' ', ''),
+        loadNumber: application.loadNumber,
+        packagingType: application.packagingType
+    }
+
+    if (pictures.value.length) {
+        applicationData.images = []
+
+        for (const picture of pictures.value) {
+            await mediaObjectStore.pushFile(picture)
+            applicationData.images.push(mediaObjectStore.getFile['@id'])
+        }
+    }
+
+    applicationStore.pushApplication(applicationData)
         .then(() => {
             dialogStore.closeDialog()
             toast.success(t('successfullySaved'))

@@ -35,7 +35,7 @@ const router = createRouter({
                 {
                     path: 'closed_applications',
                     name: 'closed_applications',
-                    component: () => import('@/components/application/ApplicationComponent.vue')
+                    component: () => import('@/components/application/ResponseComponent.vue')
                 },
                 {
                     path: 'logs',
@@ -68,14 +68,6 @@ const router = createRouter({
             props: true,
             meta: {
                 layout: defineAsyncComponent(() => import('@/layouts/AuthLayout.vue'))
-            }
-        },
-        {
-            path: '/test',
-            name: 'test',
-            component: () => import('@/views/TestView.vue'),
-            meta: {
-                layout: defineAsyncComponent(() => import('@/layouts/BlankLayout.vue'))
             }
         },
         {
