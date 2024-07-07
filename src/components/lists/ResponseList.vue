@@ -64,15 +64,15 @@
                     <table ref="applicationTableRef" class="min-w-full divide-y divide-gray-300">
                         <thead class="bg-gray-50">
                         <tr>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">#</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('name') }}</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('description') }}</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('volume') }}</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('weight') }}</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('loadNumber') }}</th>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('packagingType') }}</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('date') }}</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('addResponse') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">#</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('name') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('description') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('volume') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('weight') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('loadNumber') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('packagingType') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('createdAt') }}</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm whitespace-nowrap font-semibold text-gray-900">{{ $t('addResponse') }}</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
@@ -80,21 +80,21 @@
                                 v-for="(application, index) in applicationStore.getApplications.models"
                                 :key="application.id"
                             >
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ index + 1 }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.name }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.description }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.volume }} {{ $t('m3') }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.weight }} {{ $t('kg') }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.loadNumber }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $t(application.packagingType.name) }}</td>
-                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ formatDateWithTime(application.createdAt) }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ index + 1 }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.name }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.description }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.volume }} {{ $t('m3') }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.weight }} {{ $t('kg') }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.loadNumber }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ $t(application.packagingType.name) }}</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">
                                     <div class="flex gap-2">
                                         <Menu as="div" class="relative inline-block text-left hover:text-black">
                                             <div>
                                                 <MenuButton @click="showPopup(application.id)">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-green-500 group-hover:text-green-600">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                                                    <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0C6.20435 0 5.44129 0.316071 4.87868 0.87868C4.31607 1.44129 4 2.20435 4 3V17C4 17.7956 4.31607 18.5587 4.87868 19.1213C5.44129 19.6839 6.20435 20 7 20H13C13.7956 20 14.5587 19.6839 15.1213 19.1213C15.6839 18.5587 16 17.7956 16 17V3C16 2.20435 15.6839 1.44129 15.1213 0.87868C14.5587 0.316071 13.7956 0 13 0H7ZM8.293 6.293C8.48053 6.10553 8.73484 6.00021 9 6.00021C9.26516 6.00021 9.51947 6.10553 9.707 6.293L12.707 9.293C12.8945 9.48053 12.9998 9.73484 12.9998 10C12.9998 10.2652 12.8945 10.5195 12.707 10.707L9.707 13.707C9.5184 13.8892 9.2658 13.99 9.0036 13.9877C8.7414 13.9854 8.49059 13.8802 8.30518 13.6948C8.11977 13.5094 8.0146 13.2586 8.01233 12.9964C8.01005 12.7342 8.11084 12.4816 8.293 12.293L9.586 11H1C0.734784 11 0.48043 10.8946 0.292893 10.7071C0.105357 10.5196 0 10.2652 0 10C0 9.73478 0.105357 9.48043 0.292893 9.29289C0.48043 9.10536 0.734784 9 1 9H9.586L8.293 7.707C8.10553 7.51947 8.00021 7.26516 8.00021 7C8.00021 6.73484 8.10553 6.48053 8.293 6.293Z" fill="#535461"/>
                                                     </svg>
                                                 </MenuButton>
                                             </div>

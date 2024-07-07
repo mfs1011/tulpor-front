@@ -4,7 +4,7 @@
             <div class="flex flex-col gap-4">
                 <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('openApplications') }}</div>
             </div>
-            <div class="mt-4 md:mt-0 md:ml-4 flex justify-end flex-wrap gap-4 w-fit" v-if="userStore.isAdmin">
+            <div class="mt-4 md:mt-0 md:ml-4 flex justify-end flex-wrap gap-4 w-fit" v-if="userStore.isEmployee">
                 <div>
                     <BaseButton @click="dialogStore.openDialog('addApplication')" color="green">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 fill-white stroke-2">

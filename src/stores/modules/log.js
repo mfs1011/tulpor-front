@@ -13,8 +13,8 @@ export const useLogStore = defineStore('logStore', () => {
     const fetchLogs = async (filterProps = {}) => {
         let logUrl = ''
 
-        if (filterProps.department) {
-            logUrl += '&department=' + filterProps.department
+        if (filterProps.name) {
+            logUrl += '&name=' + filterProps.name
         }
 
         if (filterProps.type) {

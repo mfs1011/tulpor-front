@@ -193,12 +193,14 @@ import {
     TransitionRoot,
 } from '@headlessui/vue'
 import {
-    BanknotesIcon,
     Bars3Icon,
     CommandLineIcon,
     ArrowLeftStartOnRectangleIcon,
     XMarkIcon,
-    ChevronRightIcon
+    ChevronRightIcon,
+    HomeIcon,
+    DocumentMagnifyingGlassIcon,
+    DocumentMinusIcon
 } from '@heroicons/vue/24/outline'
 import LogoutDialog from "@/components/dialogs/LogoutDialog.vue";
 import {useLogoutStore} from "@/stores/logout.js";
@@ -214,8 +216,9 @@ const userStore = useUserStore()
 const route = useRoute()
 
 const navigation = [
-    { name: 'openApplications', href: '/open_applications', icon: BanknotesIcon },
-    { name: 'closedApplications', href: '/closed_applications', icon: BanknotesIcon },
+    { name: 'dashboard', href: '/dashboard', icon: HomeIcon },
+    { name: 'openApplications', href: '/open_applications', icon: DocumentMagnifyingGlassIcon },
+    { name: 'closedApplications', href: '/closed_applications', icon: DocumentMinusIcon },
     { name: 'logs', href: '/logs', icon: CommandLineIcon },
 ]
 const selectedItem = ref(false)

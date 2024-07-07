@@ -95,6 +95,7 @@
   "department": "Бўлим",
   "created": "Яратилди",
   "updated": "Янгиланди",
+  "deleted": "Ўчирилди",
   "email": "Эмаил",
   "password": "Пароль",
   "signIn": "Кириш",
@@ -110,6 +111,7 @@
   "packagingType": "Қадоқлаш тури",
   "more24": "24 соатдан ортиқ",
   "noMore24": "24 соатдан ортиқ эмас",
+  "allApplications": "Барча аризалар",
   "openApplications": "Очиқ аризалар",
   "closedApplications": "Ёпиқ аризалар",
   "addApplication": "Ариза қўшиш",
@@ -120,5 +122,6 @@
   "box": "Қути",
   "m3": "м3",
   "customsFee": "Божхона тўлови",
-  "certificatePrice": "Сертификат нархи"
+  "certificatePrice": "Сертификат нархи",
+  "dashboard": "Дашбоард"
 }

@@ -95,6 +95,7 @@
   "department": "Department",
   "created": "Created",
   "updated": "Updated",
+  "deleted": "Deleted",
   "email": "Email",
   "password": "Password",
   "signIn": "Sign in",
@@ -110,6 +111,7 @@
   "packagingType": "Packaging type",
   "more24": "More than 24 hours",
   "noMore24": "No more than 24 hours",
+  "allApplications": "All applications",
   "openApplications": "Open applications",
   "closedApplications": "Closed applications",
   "addApplication": "Add application",
@@ -120,5 +122,6 @@
   "box": "Box",
   "m3": "m3",
   "customsFee": "Customs fee",
-  "certificatePrice": "Certificate price"
+  "certificatePrice": "Certificate price",
+  "dashboard": "Dashboard"
 }

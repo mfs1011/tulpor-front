@@ -95,6 +95,7 @@
   "department": "Область",
   "created": "Создано",
   "updated": "Обновлено",
+  "deleted": "Удалено",
   "email": "Электронная почта",
   "password": "Пароль",
   "signIn": "Вход",
@@ -110,6 +111,7 @@
   "packagingType": "Тип упаковки",
   "more24": "Более 24 часов",
   "noMore24": "Не более 24 часов",
+  "allApplications": "Все заявки",
   "openApplications": "Открытые заявки",
   "closedApplications": "Закрытые заявки",
   "addApplication": "Добавить заявка",
@@ -120,5 +122,6 @@
   "box": "Коробка",
   "m3": "м3",
   "customsFee": "Таможенный сбор",
-  "certificatePrice": "Цена сертификата"
+  "certificatePrice": "Цена сертификата",
+  "dashboard": "Дашбоард"
 }

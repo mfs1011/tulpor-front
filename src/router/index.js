@@ -25,8 +25,13 @@ const router = createRouter({
                 requiresAuth: true,
                 layout: defineAsyncComponent(() => import('@/layouts/MainLayout.vue'))
             },
-            redirect: { name: 'open_applications'},
+            redirect: { name: 'dashboard'},
             children: [
+                {
+                    path: 'dashboard',
+                    name: 'dashboard',
+                    component: () => import('@/components/DashboardComponent.vue')
+                },
                 {
                     path: 'open_applications',
                     name: 'open_applications',

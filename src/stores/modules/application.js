@@ -17,6 +17,12 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             loadNumber: null,
             packagingType: null,
             response: null
+        },
+        applicationCharts: {
+            allApplications: [],
+            allApplicationsCount: [],
+            openApplications: [],
+            openApplicationsCount: []
         }
     })
 
@@ -39,7 +45,7 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             applicationUrl += '&to=' + filterProps.periodTo;
         }
 
-        if (filterProps.isImportant) {
+        if (filterProps.isImportant !== undefined) {
             applicationUrl += '&isImportant=' + filterProps.isImportant;
         }
 
@@ -62,12 +68,17 @@ export const useApplicationStore = defineStore('applicationStore', () => {
 
     const pushApplication = async (data) => await axios.post(`/applications`, data)
 
+    const fetchApplicationCharts = async () => await axios.get('/applications/charts')
+        .then(res => state.applicationCharts = res.data)
+
     return {
         fetchApplications,
         fetchApplication,
         editApplication,
         pushApplication,
+        fetchApplicationCharts,
         getApplications: computed(() => state.applications),
         getApplication: computed(() => state.application),
+        getApplicationCharts: computed(() => state.applicationCharts),
     }
 })

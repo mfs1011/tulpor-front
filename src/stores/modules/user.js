@@ -82,7 +82,8 @@ export const useUserStore = defineStore('userStore', () => {
         getUser: computed(() => state.user),
         getIsUniqueEmail: computed(() => state.isUniqueEmail),
         getPassword: computed(() => state.password),
-        isAdmin: computed(() => state.user.roles.includes('ROLE_ADMIN')),
+        isEmployee: computed(() => state.user.roles.includes('ROLE_EMPLOYEE')),
+        isDeclorant: computed(() => state.user.roles.includes('ROLE_DECLORANT')),
         isAvailableResetToken: computed(() => state.isAvailableResetToken)
     }
 })
