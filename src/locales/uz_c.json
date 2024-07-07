@@ -113,8 +113,12 @@
   "openApplications": "Очиқ аризалар",
   "closedApplications": "Ёпиқ аризалар",
   "addApplication": "Ариза қўшиш",
+  "editApplication": "Аризани ўзгартириш",
+  "addResponse": "Жавоб",
   "bag": "Сумка",
   "notebook": "Дафтар",
   "box": "Қути",
-  "m3": "м3"
+  "m3": "м3",
+  "customsFee": "Божхона тўлови",
+  "certificatePrice": "Сертификат нархи"
 }

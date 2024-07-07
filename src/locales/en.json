@@ -113,8 +113,12 @@
   "openApplications": "Open applications",
   "closedApplications": "Closed applications",
   "addApplication": "Add application",
+  "editApplication": "Edit application",
+  "addResponse": "Response",
   "bag": "Bag",
   "notebook": "Notebook",
   "box": "Box",
-  "m3": "m3"
+  "m3": "m3",
+  "customsFee": "Customs fee",
+  "certificatePrice": "Certificate price"
 }

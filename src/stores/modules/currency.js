@@ -10,16 +10,15 @@ export const useCurrencyStore = defineStore('currencyStore', () => {
         }
     })
 
-    const fetchCurrencies = async (filterProps = {}) => {
-        await axios.get('/currencies?page=' + filterProps.page).then(res => {
+    const fetchCurrencies = async () => {
+        await axios.get('/currencies').then(res => {
             state.currencies.models = res.data['hydra:member']
             state.currencies.totalItems = res.data['hydra:totalItems']
         })
     }
 
     return {
-        getCurrencies: computed(() => state.currencies),
-        fetchCurrencies
-
+        fetchCurrencies,
+        getCurrencies: computed(() => state.currencies)
     }
 })

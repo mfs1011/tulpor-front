@@ -61,7 +61,7 @@
                     v-if="applicationStore.getApplications.totalItems"
                     class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg"
                 >
-                    <table ref="financeTableRef" class="min-w-full divide-y divide-gray-300">
+                    <table ref="applicationTableRef" class="min-w-full divide-y divide-gray-300">
                         <thead class="bg-gray-50">
                         <tr>
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">#</th>
@@ -72,9 +72,7 @@
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('loadNumber') }}</th>
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('packagingType') }}</th>
                             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('date') }}</th>
-                            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                                <span class="sr-only"></span>
-                            </th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('addResponse') }}</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
@@ -90,12 +88,48 @@
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ application.loadNumber }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $t(application.packagingType.name) }}</td>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ formatDateWithTime(application.createdAt) }}</td>
-                                <td class="whitespace-nowrap py-4 pl-3 pr-4 flex justify-end gap-2 text-sm sm:pr-6">
-                                    <button v-if="userStore.isAdmin" class="group" @click="editFinance(application.id)">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-green-500 group-hover:text-green-600">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
-                                        </svg>
-                                    </button>
+                                <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">
+                                    <div class="flex gap-2">
+                                        <Menu as="div" class="relative inline-block text-left hover:text-black">
+                                            <div>
+                                                <MenuButton @click="showPopup(application.id)">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-green-500 group-hover:text-green-600">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                                                    </svg>
+                                                </MenuButton>
+                                            </div>
+                                            <transition v-if="response" class="fixed outline-none w-screen sm:w-fit px-2 z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                                                <menu-items>
+                                                    <div class="overflow-x-auto w-full rounded-lg sm:w-fit ring-1 ring-black ring-opacity-5 sm:rounded-lg  shadow-md">
+                                                        <table class="min-w-full rounded-lg overflow-hidden divide-y divide-gray-300">
+                                                            <thead class="bg-[#71BC94]">
+                                                            <tr>
+                                                                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ $t('name') }}</th>
+                                                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('customsFee') }}</th>
+                                                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('currency') }}</th>
+                                                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ $t('certificatePrice') }}</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody class="divide-y divide-gray-200 bg-white">
+                                                            <tr>
+                                                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm text-gray-900 sm:pl-6">{{ response.name }}</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm">{{ formatCurrency(response.customsFee) }}</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $t(response.currency.name) }}</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm">{{ response.certificatePrice ? formatCurrency(response.certificatePrice) : '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm text-gray-900 sm:pl-6">{{ response.user.email }}</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm">-</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">-</td>
+                                                                <td class="whitespace-nowrap px-3 py-4 text-sm">-</td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </menu-items>
+                                            </transition>
+                                        </Menu>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>
@@ -112,16 +146,15 @@
 
 <script setup>
 
-import {Disclosure, DisclosureButton, DisclosurePanel} from "@headlessui/vue";
+import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItems} from "@headlessui/vue";
 import {computed, reactive, ref, watch} from "vue";
 import {useApplicationStore} from "@/stores/modules/application.js";
 import BaseDatePicker from "@/components/UI/BaseDatePicker.vue";
-import {formatDateWithTime} from "@/helpers/formatData.js";
+import {formatCurrency, formatDateWithTime} from "@/helpers/formatData.js";
 import BaseSelect from "@/components/UI/BaseSelect.vue";
 import PaginationComponent from "@/components/UI/PaginationComponent.vue";
 import {useI18n} from "vue-i18n";
 import {useDialogStore} from "@/stores/dialog.js";
-import {useUserStore} from "@/stores/modules/user.js";
 import {exportToExcel} from "@/helpers/exportToExcel.js";
 import useMaska from "@/composable/useMaska.js";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
@@ -129,9 +162,9 @@ import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 const applicationStore = useApplicationStore()
 const packagingTypeStore = usePackagingTypeStore()
 const dialogStore = useDialogStore()
-const userStore = useUserStore()
 const { t } = useI18n()
-const financeTableRef = ref()
+const applicationTableRef = ref()
+const response = ref()
 const { dateMask } = useMaska()
 
 const page = ref(1)
@@ -167,8 +200,10 @@ const updateDate = () => {
     page.value = 1
     applicationStore.fetchApplications(filterProps)
 }
-const editFinance = async financeId => {
-    await applicationStore.fetchApplication(financeId)
+
+const showPopup = async (id) => {
+    await applicationStore.fetchApplication(id)
+    response.value = applicationStore.getApplication.response
 }
 
 watch(() => page.value, () => {
@@ -182,9 +217,8 @@ watch(() => dialogStore.isOpenDialog, newVal => {
 })
 
 const exportXLS = () => {
-    const filename = props.isResponse ? t('income') : t('expense')
-    if (financeTableRef.value) {
-        exportToExcel(filename, financeTableRef.value)
+    if (applicationTableRef.value) {
+        exportToExcel(t('closedApplications'), applicationTableRef.value)
     }
 }
 </script>

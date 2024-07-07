@@ -112,9 +112,13 @@
   "noMore24": "Не более 24 часов",
   "openApplications": "Открытые заявки",
   "closedApplications": "Закрытые заявки",
-  "addApplication": "Добавить  заявка",
+  "addApplication": "Добавить заявка",
+  "editApplication": "Изменить заявка",
+  "addResponse": "Ответ",
   "bag": "Мешок",
   "notebook": "Блокнот",
   "box": "Коробка",
-  "m3": "м3"
+  "m3": "м3",
+  "customsFee": "Таможенный сбор",
+  "certificatePrice": "Цена сертификата"
 }

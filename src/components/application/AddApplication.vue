@@ -59,7 +59,7 @@
             </div>
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
-                    @click="createFinance"
+                    @click="createApplication"
                     color="green"
                     :is-loading="isLoading"
                 >{{ $t('create') }}</BaseButton>
@@ -127,7 +127,7 @@ const uploadImages = (e) => {
     }
 }
 
-const createFinance = handleSubmit(async application => {
+const createApplication = handleSubmit(async application => {
     isLoading.value = true
 
     const applicationData = {

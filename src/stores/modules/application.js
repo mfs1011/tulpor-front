@@ -9,14 +9,14 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             totalItems: 0
         },
         application: {
+            id: null,
             name: null,
-            sum: null,
-            currency: {
-                id: null,
-                name: null
-            },
-            isIncome: null,
-            createdAt: null
+            description: null,
+            volume: null,
+            weight: null,
+            loadNumber: null,
+            packagingType: null,
+            response: null
         }
     })
 
@@ -39,7 +39,7 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             applicationUrl += '&to=' + filterProps.periodTo;
         }
 
-        if (filterProps.isImportant !== null) {
+        if (filterProps.isImportant) {
             applicationUrl += '&isImportant=' + filterProps.isImportant;
         }
 

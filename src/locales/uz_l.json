@@ -113,8 +113,12 @@
   "openApplications": "Ochiq arizalar",
   "closedApplications": "Yopiq arizalar",
   "addApplication": "Ariza qo'shish",
+  "editApplication": "Arizani o'zgartirish",
+  "addResponse": "Javob",
   "bag": "Sumka",
   "notebook": "Daftar",
   "box": "Quti",
-  "m3": "m3"
+  "m3": "m3",
+  "customsFee": "Bojxona to'lovi",
+  "certificatePrice": "Sertifikat narxi"
 }

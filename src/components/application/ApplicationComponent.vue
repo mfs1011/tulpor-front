@@ -54,7 +54,7 @@
         <!--Tab menu end-->
 
         <!--Tab content start-->
-        <ApplicationList :is-important="selectedTab.value"/>
+        <ApplicationList :is-important="selectedTab.value" @edit:application="editApplication" />
         <!--Tab content end-->
     </div>
 </template>
@@ -86,6 +86,10 @@ const tabs = [
 ]
 
 const selectedTab = ref(tabs[0])
+
+const editApplication = (page) => {
+    applicationStore.fetchApplications({page: page, isImportant: selectedTab.value.value})
+}
 
 onMounted(async() => {
     loaderStore.showLoader()
