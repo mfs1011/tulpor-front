@@ -125,5 +125,6 @@
   "certificatePrice": "Sertifikat narxi",
   "dashboard": "Dashboard",
   "images": "Rasmlar",
-  "audio": "Audio"
+  "audio": "Audio",
+  "uploadImage": "Rasm yuklash"
 }

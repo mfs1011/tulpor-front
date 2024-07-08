@@ -47,16 +47,9 @@
                     class="w-full"
                 />
             </div>
-            <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
-                <input
-                    type="file"
-                    id="file-input"
-                    accept="image/*"
-                    multiple
-                    @change="uploadImages"
-                    class="block w-full rounded-md border-0 py-3 ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:leading-6"
-                />
-            </div>
+            <BaseImagesUploadInput
+                @upload-images="uploadImages"
+            />
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
                     @click="createApplication"
@@ -86,6 +79,7 @@ import BaseSelect from "@/components/UI/BaseSelect.vue";
 import BaseTextArea from "@/components/UI/BaseTextArea.vue";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 import {useMediaObjectStore} from "@/stores/modules/mediaObject.js";
+import BaseImagesUploadInput from "@/components/UI/BaseImagesUploadInput.vue";
 
 const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
@@ -116,15 +110,15 @@ const {value: weight} = useField('weight')
 const {value: loadNumber} = useField('loadNumber')
 const {value: packagingType} = useField('packagingType')
 
-const uploadImages = (e) => {
-    const files = e.target.files;
-
+const uploadImages = (files) => {
+    let procImages = []
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const formData = new FormData();
         formData.append('file', file);
-        pictures.value.push(formData);
+        procImages.push(formData);
     }
+    pictures.value = [...procImages]
 }
 
 const createApplication = handleSubmit(async application => {

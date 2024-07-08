@@ -1,6 +1,7 @@
 <template>
     <div class="mt-8 flow-root p-5 border rounded-xl bg-white">
         <DeleteDialog @delete-action="deleteAction"/>
+        <PhotoDialog/>
         <Disclosure as="section" aria-labelledby="filter-heading" class="flex flex-col justify-center border-gray-200 mb-5">
             <div class="relative">
                 <div class="flex flex-col sm:flex-row justify-between gap-6">
@@ -78,7 +79,21 @@
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.weight }} {{ $t('kg') }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.loadNumber }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ $t(application.packagingType.name) }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                    <div class="flex w-20 -space-x-2">
+                                        <img
+                                            v-for="(image, index) in [application.images[0]]"
+                                            :key="index"
+                                            class="inline-block h-6 w-6 rounded ring-2 ring-white cursor-pointer"
+                                            :src="baseUrl + image.contentUrl"
+                                            alt="photo"
+                                            @click="photoStore.openDialog(application.id)"
+                                        >
+                                        <button @click="photoStore.openDialog(application.id)" v-if="application.images.length > 1" class="flex cursor-pointer items-center justify-center h-6 w-6 bg-green-500 hover:bg-green-400 transition-all text-[10px] text-white rounded ring-2 ring-white">
+                                            {{'+' + (application.images.length - 1)}}
+                                        </button>
+                                    </div>
+                                </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-3 pr-4 flex justify-end gap-2 text-sm sm:pr-6">
@@ -126,17 +141,21 @@ import {exportToExcel} from "@/helpers/exportToExcel.js";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 import {useDeleteStore} from "@/stores/delete.js";
 import DeleteDialog from "@/components/dialogs/DeleteDialog.vue";
+import {usePhotoStore} from "@/stores/photo.js";
+import PhotoDialog from "@/components/dialogs/PhotoDialog.vue";
 
 const applicationStore = useApplicationStore()
 const packagingTypeStore = usePackagingTypeStore()
 const dialogStore = useDialogStore()
 const userStore = useUserStore()
 const deleteStore = useDeleteStore()
+const photoStore = usePhotoStore()
 const { t } = useI18n()
 const applicationTableRef = ref()
 const page = ref(1)
 const totalPageCount = computed(() => Math.ceil(applicationStore.getApplications.totalItems / 20))
 const emit = defineEmits(['edit:application'])
+const baseUrl = computed(() => import.meta.env.VITE_APP_API_URL)
 
 const props = defineProps({
     isImportant: {

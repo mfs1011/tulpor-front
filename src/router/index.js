@@ -47,7 +47,6 @@ const router = createRouter({
                     name: 'logs',
                     component: () => import('@/components/logs/LogsComponent.vue')
                 },
-
             ]
         },
         {
