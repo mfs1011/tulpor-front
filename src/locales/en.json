@@ -123,5 +123,7 @@
   "m3": "m3",
   "customsFee": "Customs fee",
   "certificatePrice": "Certificate price",
-  "dashboard": "Dashboard"
+  "dashboard": "Dashboard",
+  "images": "Images",
+  "audio": "Audio"
 }

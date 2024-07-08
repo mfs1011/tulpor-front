@@ -123,5 +123,7 @@
   "m3": "м3",
   "customsFee": "Таможенный сбор",
   "certificatePrice": "Цена сертификата",
-  "dashboard": "Дашбоард"
+  "dashboard": "Дашбоард",
+  "images": "Изображений",
+  "audio": "Аудио"
 }
