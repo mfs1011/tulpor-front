@@ -2,12 +2,9 @@ import {defineStore} from "pinia";
 import {ref} from "vue";
 
 export const usePhotoStore = defineStore('photoStore', () => {
-
-    const id = ref('')
     const isOpenDialog = ref(false)
 
-    const openDialog = (idValue) => {
-        id.value = idValue
+    const openDialog = () => {
         isOpenDialog.value = true
     }
 
@@ -18,7 +15,6 @@ export const usePhotoStore = defineStore('photoStore', () => {
     return {
         openDialog,
         closeDialog,
-        isOpenDialog,
-        id
+        isOpenDialog
     }
 })

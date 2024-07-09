@@ -47,16 +47,11 @@
                     class="w-full"
                 />
             </div>
-            <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
-                <input
-                    type="file"
-                    id="file-input"
-                    accept="image/*"
-                    multiple
-                    @change="uploadImages"
-                    class="block w-full rounded-md border-0 py-3 ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:leading-6"
-                />
-            </div>
+            <BaseImagesUploadInput
+                @upload-images="uploadImages"
+                @upload-pictures="uploadPictures"
+                :pictures="pictures"
+            />
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
                     @click="editApplication"
@@ -87,6 +82,7 @@ import BaseTextArea from "@/components/UI/BaseTextArea.vue";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 import {useMediaObjectStore} from "@/stores/modules/mediaObject.js";
 import {formatCurrency} from "@/helpers/formatData.js";
+import BaseImagesUploadInput from "@/components/UI/BaseImagesUploadInput.vue";
 
 const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
@@ -95,6 +91,7 @@ const mediaObjectStore = useMediaObjectStore()
 const toast = useToast()
 const { t } = useI18n()
 const isLoading = ref(false)
+const images = ref([])
 const pictures = ref([])
 
 const validationSchema = object({
@@ -117,18 +114,23 @@ const {value: weight} = useField('weight')
 const {value: loadNumber} = useField('loadNumber')
 const {value: packagingType} = useField('packagingType')
 
-const uploadImages = (e) => {
-    const files = e.target.files;
-
+const uploadImages = (files) => {
+    let procImages = []
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const formData = new FormData();
         formData.append('file', file);
-        pictures.value.push(formData);
+        procImages.push(formData);
     }
+    images.value = [...procImages]
+}
+
+const uploadPictures = (files) => {
+    pictures.value = files
 }
 
 const editApplication = handleSubmit(async application => {
+    const imagesData = []
     const applicationData = {
         id: applicationStore.getApplication.id
     }
@@ -157,13 +159,29 @@ const editApplication = handleSubmit(async application => {
         applicationData.packagingType = application.packagingType
     }
 
-    if (pictures.value.length) {
-        applicationData.images = []
-
-        for (const picture of pictures.value) {
-            await mediaObjectStore.pushFile(picture)
-            applicationData.images.push(mediaObjectStore.getFile['@id'])
+    if (images.value.length) {
+        for (const image of images.value) {
+            await mediaObjectStore.pushFile(image)
+            imagesData.push(mediaObjectStore.getFile['@id'])
         }
+    }
+
+    if (pictures.value.length !== applicationStore.getApplication.images.length) {
+        if (pictures.value.length) {
+            for (const picture of pictures.value) {
+                imagesData.push(picture['@id'])
+            }
+        } else {
+            applicationData.images = []
+        }
+    } else if (images.value.length && applicationStore.getApplication.images.length) {
+        for (const picture of applicationStore.getApplication.images) {
+            imagesData.push(picture['@id'])
+        }
+    }
+
+    if (imagesData.length) {
+        applicationData.images = imagesData
     }
 
     if (Object.keys(applicationData).length > 1) {
@@ -217,6 +235,7 @@ onMounted(() => {
     weight.value = formatCurrency(applicationStore.getApplication.weight)
     loadNumber.value = applicationStore.getApplication.loadNumber
     packagingType.value = applicationStore.getApplication.packagingType['@id']
+    pictures.value = JSON.parse(JSON.stringify(applicationStore.getApplication.images))
 })
 </script>
 
