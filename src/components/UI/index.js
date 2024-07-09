@@ -4,6 +4,7 @@ import BaseButton from "@/components/UI/BaseButton.vue";
 import BaseSearchInput from "@/components/UI/BaseSearchInput.vue";
 import BaseSelect from "@/components/UI/BaseSelect.vue";
 import BaseDatePicker from "@/components/UI/BaseDatePicker.vue";
+import BaseImagesUploadInput from "@/components/UI/BaseImagesUploadInput.vue";
 
 export default [
     {
@@ -29,5 +30,9 @@ export default [
     {
         name: 'BaseDatePicker',
         component: BaseDatePicker
+    },
+    {
+        name: 'BaseImagesUploadInput',
+        component: BaseImagesUploadInput
     }
 ]

@@ -125,5 +125,6 @@
   "certificatePrice": "Цена сертификата",
   "dashboard": "Дашбоард",
   "images": "Изображений",
-  "audio": "Аудио"
+  "audio": "Аудио",
+  "uploadImage": "Загрузить изображение"
 }

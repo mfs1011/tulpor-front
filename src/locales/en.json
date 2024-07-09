@@ -125,5 +125,6 @@
   "certificatePrice": "Certificate price",
   "dashboard": "Dashboard",
   "images": "Images",
-  "audio": "Audio"
+  "audio": "Audio",
+  "uploadImage": "Upload Image"
 }
