@@ -16,7 +16,7 @@ const loaderStore = useLoaderStore()
 .bars {
     width: 50.4px;
     height: 44.8px;
-    --c: linear-gradient(#22C55E 0 0);
+    --c: linear-gradient(#FF4700 0 0);
     background: var(--c) 0%   50%,
     var(--c) 50%  50%,
     var(--c) 100% 50%;

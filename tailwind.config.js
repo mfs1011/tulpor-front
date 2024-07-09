@@ -5,7 +5,13 @@ export default {
     "./src/**/*.{vue,js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        "green-400": "#FF6529",
+        "green-500": "#FF4700",
+        "green-600": "#DA3D00"
+      }
+    },
   },
   plugins: [
       require('@tailwindcss/forms')

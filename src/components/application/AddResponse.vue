@@ -41,7 +41,7 @@
                     color="green"
                     :is-loading="isLoading"
                 >{{ $t('create') }}</BaseButton>
-                <BaseButton type="button" @click="cancel" class="md:order-first" color="red">{{ $t('cancel') }}</BaseButton>
+                <BaseButton type="button" @click="cancel" class="md:order-first" color="white">{{ $t('cancel') }}</BaseButton>
             </div>
         </form>
     </div>
