@@ -49,11 +49,13 @@ const toast = useToast()
 const { t } = useI18n()
 
 const allApplicationChartOptions = reactive({
-    labels: []
+    labels: [],
+    colors: ['#4caf50', '#FF6529']
 })
 
 const openApplicationChartOptions = reactive({
-    labels: []
+    labels: [],
+    colors: ['#4caf50', '#FF6529']
 })
 
 onMounted(async() => {

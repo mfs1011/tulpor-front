@@ -77,6 +77,7 @@
                                 <div v-if="log.type === 10">{{ $t('created') }}</div>
                                 <div v-if="log.type === 20" class="text-green-500">{{ $t('updated') }}</div>
                                 <div v-if="log.type === 30" class="text-red-500">{{ $t('deleted') }}</div>
+                                <div v-if="log.type === 40" class="text-red-500">{{ $t('addResponse') }}</div>
                             </td>
                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(log.createdAt) }}</td>
                         </tr>
