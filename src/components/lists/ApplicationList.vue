@@ -80,7 +80,7 @@
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.loadNumber }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ $t(application.packagingType.name) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
-                                    <div class="flex w-20 -space-x-2">
+                                    <div class="flex w-20 -space-x-2" v-if="application.images.length">
                                         <img
                                             v-for="(image, index) in [application.images[0]]"
                                             :key="index"
@@ -93,6 +93,7 @@
                                             {{'+' + (application.images.length - 1)}}
                                         </button>
                                     </div>
+                                    <div v-else>-</div>
                                 </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
