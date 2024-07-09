@@ -99,7 +99,7 @@
                                         :to="item.href"
                                         :class="[item.name === route.name ? 'bg-gray-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600', 'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6']"
                                     >
-                                        <component :is="item.icon" :class="[item.name === route.name ? 'text-green-600' : 'text-gray-400 group-hover:text-green-600', 'h-6 w-6 shrink-0']" aria-hidden="true" />
+                                        <component :is="item.icon" :class="[item.name === route.name ? 'stroke-green-600' : 'stroke-gray-400 group-hover:stroke-green-600', 'h-6 w-6 shrink-0']" aria-hidden="true" />
                                         {{ $t(item.name) }}
                                     </router-link>
                                     <button
@@ -194,13 +194,9 @@ import {
 } from '@headlessui/vue'
 import {
     Bars3Icon,
-    CommandLineIcon,
     ArrowLeftStartOnRectangleIcon,
     XMarkIcon,
     ChevronRightIcon,
-    HomeIcon,
-    DocumentMagnifyingGlassIcon,
-    DocumentMinusIcon
 } from '@heroicons/vue/24/outline'
 import LogoutDialog from "@/components/dialogs/LogoutDialog.vue";
 import {useLogoutStore} from "@/stores/logout.js";
@@ -210,15 +206,19 @@ import LanguageSelect from "@/components/LanguageSelect.vue";
 import DialogComponent from "@/components/dialogs/DialogComponent.vue";
 import LoaderComponent from "@/components/LoaderComponent.vue";
 import {useUserStore} from "../stores/modules/user.js";
+import DashboardIcon from "@/icons/DashboardIcon.vue";
+import FileIcon from "@/icons/FileIcon.vue";
+import FileLockedIcon from "@/icons/FileLockedIcon.vue";
+import CommandLineIcon from "@/icons/CommandLineIcon.vue";
 
 const logoutStore = useLogoutStore()
 const userStore = useUserStore()
 const route = useRoute()
 
 const navigation = [
-    { name: 'dashboard', href: '/dashboard', icon: HomeIcon },
-    { name: 'openApplications', href: '/open_applications', icon: DocumentMagnifyingGlassIcon },
-    { name: 'closedApplications', href: '/closed_applications', icon: DocumentMinusIcon },
+    { name: 'dashboard', href: '/dashboard', icon: DashboardIcon },
+    { name: 'openApplications', href: '/open_applications', icon: FileIcon },
+    { name: 'closedApplications', href: '/closed_applications', icon: FileLockedIcon },
     { name: 'logs', href: '/logs', icon: CommandLineIcon },
 ]
 const selectedItem = ref(false)
