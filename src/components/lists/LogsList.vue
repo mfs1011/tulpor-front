@@ -128,6 +128,7 @@ const actions = computed(() => [
     {'@id': '10', name: 'created'},
     {'@id': '20', name: 'updated'},
     {'@id': '30', name: 'deleted'},
+    {'@id': '40', name: 'addResponse'}
 ])
 
 const clear = () => {
