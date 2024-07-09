@@ -1,7 +1,7 @@
 <template>
     <div class="flex h-fit bg-white min-h-screen flex-1 flex-col justify-center px-6 py-12 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-            <img class="mx-auto h-10 w-auto" src="/assets/heavy_cmyk_color%202.svg" alt="Your Company" />
+            <img class="mx-auto h-10 w-auto" src="/assets/tulpor_logo.svg" alt="Your Company" />
             <h2 class="mt-10 text-center text-2xl font-bold leading-9 tracking-tight">Parolni tiklash</h2>
         </div>
 
