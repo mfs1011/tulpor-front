@@ -1,5 +1,6 @@
 <template>
     <div class="mt-8 flow-root p-5 border rounded-xl bg-white">
+        <PhotoDialog/>
         <Disclosure as="section" aria-labelledby="filter-heading" class="flex flex-col justify-center border-gray-200 mb-5">
             <div class="relative">
                 <div class="flex flex-col sm:flex-row justify-between gap-6">
@@ -89,7 +90,22 @@
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.weight }} {{ $t('kg') }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ application.loadNumber }}</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ $t(application.packagingType.name) }}</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                    <div class="flex w-20 -space-x-2" v-if="application.images.length">
+                                        <img
+                                            v-for="(image, index) in [application.images[0]]"
+                                            :key="index"
+                                            class="inline-block h-6 w-6 rounded ring-2 ring-white cursor-pointer"
+                                            :src="baseUrl + image.contentUrl"
+                                            alt="photo"
+                                            @click="openImages(application.id)"
+                                        >
+                                        <button @click="openImages(application.id)" v-if="application.images.length > 1" class="flex cursor-pointer items-center justify-center h-6 w-6 bg-green-500 hover:bg-green-400 transition-all text-[10px] text-white rounded ring-2 ring-white">
+                                            {{'+' + (application.images.length - 1)}}
+                                        </button>
+                                    </div>
+                                    <div v-else>-</div>
+                                </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">
@@ -162,17 +178,20 @@ import {useDialogStore} from "@/stores/dialog.js";
 import {exportToExcel} from "@/helpers/exportToExcel.js";
 import useMaska from "@/composable/useMaska.js";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
+import {usePhotoStore} from "@/stores/photo.js";
+import PhotoDialog from "@/components/dialogs/PhotoDialog.vue";
 
 const applicationStore = useApplicationStore()
 const packagingTypeStore = usePackagingTypeStore()
 const dialogStore = useDialogStore()
+const photoStore = usePhotoStore()
 const { t } = useI18n()
 const applicationTableRef = ref()
 const response = ref()
 const { dateMask } = useMaska()
-
 const page = ref(1)
 const totalPageCount = computed(() => Math.ceil(applicationStore.getApplications.totalItems / 20))
+const baseUrl = computed(() => import.meta.env.VITE_APP_API_URL)
 
 const filterProps = reactive({
     page: 1,
@@ -208,6 +227,11 @@ const updateDate = () => {
 const showPopup = async (id) => {
     await applicationStore.fetchApplication(id)
     response.value = applicationStore.getApplication.response
+}
+
+const openImages = async (id) => {
+    await applicationStore.fetchApplication(id)
+    photoStore.openDialog()
 }
 
 watch(() => page.value, () => {

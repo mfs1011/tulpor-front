@@ -87,9 +87,9 @@
                                             class="inline-block h-6 w-6 rounded ring-2 ring-white cursor-pointer"
                                             :src="baseUrl + image.contentUrl"
                                             alt="photo"
-                                            @click="photoStore.openDialog(application.id)"
+                                            @click="openImages(application.id)"
                                         >
-                                        <button @click="photoStore.openDialog(application.id)" v-if="application.images.length > 1" class="flex cursor-pointer items-center justify-center h-6 w-6 bg-green-500 hover:bg-green-400 transition-all text-[10px] text-white rounded ring-2 ring-white">
+                                        <button @click="openImages(application.id)" v-if="application.images.length > 1" class="flex cursor-pointer items-center justify-center h-6 w-6 bg-green-500 hover:bg-green-400 transition-all text-[10px] text-white rounded ring-2 ring-white">
                                             {{'+' + (application.images.length - 1)}}
                                         </button>
                                     </div>
@@ -201,6 +201,11 @@ const editApplication = async applicationId => {
 
 const deleteAction = () => {
     applicationStore.fetchApplications(filterProps)
+}
+
+const openImages = async (id) => {
+    await applicationStore.fetchApplication(id)
+    photoStore.openDialog()
 }
 
 watch(() => props.isImportant, newVal => {

@@ -12,7 +12,6 @@
                             <XButton class="absolute bg-opacity-50 bg-gray-200 hover:bg-opacity-90 p-2 rounded-full top-5 md:top-7 right-5 md:right-7" @click="cancel"/>
                             <div ref="imageContainer" v-if="applicationStore.getApplication" class="overflow-x-auto flex gap-2 snap-x snap-mandatory hide-scrollbar">
                                 <div
-                                    v-if="!isLoading"
                                     v-for="(image, index) in applicationStore.getApplication.images"
                                     :key="index"
                                     class="flex snap-center items-center justify-center flex-none w-full bg-gray-100 rounded-lg"
@@ -23,12 +22,11 @@
                                         alt="photo"
                                     >
                                 </div>
-                                <div v-else class="w-full h-[25rem] flex-none bg-gray-300 animate-pulse rounded-lg"></div>
                             </div>
-                            <button v-if="applicationStore.getApplication.images?.length > 1 && !isLoading" @click="scrollLeft" class="p-2 rounded-full bg-gray-200 hover:bg-opacity-90 bg-opacity-50 absolute top-1/2 -translate-y-1/2 left-7 ">
+                            <button v-if="applicationStore.getApplication.images?.length > 1" @click="scrollLeft" class="p-2 rounded-full bg-gray-200 hover:bg-opacity-90 bg-opacity-50 absolute top-1/2 -translate-y-1/2 left-7 ">
                                 <ChevronLeftIcon class="font-bold size-6"/>
                             </button>
-                            <button v-if="applicationStore.getApplication.images?.length > 1 && !isLoading" @click="scrollRight" class="p-2 rounded-full bg-gray-200 hover:bg-opacity-90 bg-opacity-50 absolute top-1/2 -translate-y-1/2 right-7 ">
+                            <button v-if="applicationStore.getApplication.images?.length > 1" @click="scrollRight" class="p-2 rounded-full bg-gray-200 hover:bg-opacity-90 bg-opacity-50 absolute top-1/2 -translate-y-1/2 right-7 ">
                                 <ChevronRightIcon class="font-bold size-6"/>
                             </button>
                         </DialogPanel>
@@ -55,7 +53,6 @@ const photoStore = usePhotoStore()
 const applicationStore = useApplicationStore()
 const baseUrl = computed(() => import.meta.env.VITE_APP_API_URL || "")
 const imageContainer = ref(null)
-const isLoading = ref(false)
 
 const cancel = async () => {
     await photoStore.closeDialog()
@@ -78,12 +75,6 @@ const scrollRight = () => {
         });
     }
 }
-
-watch(() => photoStore.id,async () => {
-    isLoading.value = true
-    await applicationStore.fetchApplication(photoStore.id)
-    isLoading.value = false
-})
 </script>
 
 <style scoped>

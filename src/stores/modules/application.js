@@ -16,7 +16,8 @@ export const useApplicationStore = defineStore('applicationStore', () => {
             weight: null,
             loadNumber: null,
             packagingType: null,
-            response: null
+            response: null,
+            images: []
         },
         applicationCharts: {
             allApplications: [],
