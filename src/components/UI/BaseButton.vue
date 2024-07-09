@@ -31,13 +31,13 @@ defineProps({
 
 <style scoped>
 .green {
-    background-color: rgb(34, 197, 94);
+    @apply bg-green-400;
 }
 .green:hover {
-    background-color: rgb(22 163 74);
+    @apply bg-green-500;
 }
 .green:focus-visible {
-    outline: rgb(22, 163, 74);
+    @apply bg-green-500;
 }
 .red {
     background-color: rgb(239, 68, 68);

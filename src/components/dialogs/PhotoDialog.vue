@@ -44,7 +44,7 @@
 import {Dialog, DialogPanel, TransitionChild, TransitionRoot} from "@headlessui/vue";
 import {usePhotoStore} from "@/stores/photo.js";
 import XButton from "@/components/XButton.vue";
-import {computed, onMounted, ref, watch} from "vue";
+import {computed, ref, watch} from "vue";
 import {useApplicationStore} from "@/stores/modules/application.js";
 import {
     ChevronLeftIcon,
