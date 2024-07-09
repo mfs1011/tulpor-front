@@ -50,12 +50,12 @@ const { t } = useI18n()
 
 const allApplicationChartOptions = reactive({
     labels: [],
-    colors: ['#008BD0', '#FF6529']
+    colors: ['#4caf50', '#FF6529']
 })
 
 const openApplicationChartOptions = reactive({
     labels: [],
-    colors: ['#008BD0', '#FF6529']
+    colors: ['#4caf50', '#FF6529']
 })
 
 onMounted(async() => {

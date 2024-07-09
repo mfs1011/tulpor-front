@@ -16,7 +16,7 @@ import { vMaska } from "maska/vue"
 const app = createApp(App)
 
 const options = {
-    position: 'top-center',
+    position: 'top-right',
     timeout: 2000
 }
 
