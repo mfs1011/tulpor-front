@@ -2,7 +2,7 @@
     <div>
         <div class="flex flex-col md:flex-row sm:justify-between sm:items-start">
             <div class="flex flex-col gap-4">
-                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('openApplications') }}</div>
+                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('open_applications') }}</div>
             </div>
             <div class="mt-4 md:mt-0 md:ml-4 flex justify-end flex-wrap gap-4 w-fit" v-if="userStore.isEmployee">
                 <div>
