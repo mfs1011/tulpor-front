@@ -2,7 +2,7 @@
     <div>
         <div class="flex flex-col md:flex-row sm:justify-between sm:items-start">
             <div class="flex flex-col gap-4">
-                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('closedApplications') }}</div>
+                <div class="text-xl lg:text-[1.5rem] whitespace-nowrap font-semibold">{{ $t('closed_applications') }}</div>
             </div>
         </div>
 
@@ -13,7 +13,7 @@
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
+import {onMounted} from "vue";
 import {useApplicationStore} from "@/stores/modules/application.js";
 import {useLoaderStore} from "@/stores/loader.js";
 import {useToast} from "vue-toastification";

@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col lg:flex-row h-fit gap-4 lg:gap-9" v-if="!isLoading">
-        <div class="flex flex-col bg-white w-full rounded-lg shadow-[4px_10px_10px_0_#DCE7FF]">
+        <div class="flex flex-col bg-white w-full rounded-lg shadow-sm">
             <div class="p-4 bg-active-bg rounded-t-lg text-lg font-semibold">
                 {{$t('dashboard')}}
             </div>
@@ -16,9 +16,9 @@
             </div>
         </div>
 
-        <div class="flex flex-col bg-white w-full rounded-lg shadow-[4px_10px_10px_0_#DCE7FF]">
+        <div class="flex flex-col bg-white w-full rounded-lg shadow-sm">
             <div class="p-4 bg-active-bg rounded-t-lg text-lg font-semibold">
-                {{$t('openApplications')}}
+                {{$t('open_applications')}}
             </div>
             <div class="p-4 pb-0 md:p-6 md:pb-0">
                 <div class="mt-6">

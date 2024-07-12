@@ -36,7 +36,7 @@
                                                         :to="item.href"
                                                         :class="[item.name === route.name ? 'bg-gray-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600', 'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6']"
                                                     >
-                                                        <component :is="item.icon" :class="[item.current === route.name ? 'text-green-600' : 'text-gray-400 group-hover:text-green-600', 'h-6 w-6 shrink-0']" aria-hidden="true" />
+                                                        <component :is="item.icon" :class="[item.name === route.name ? 'stroke-green-600' : 'stroke-gray-400 group-hover:stroke-green-600', 'h-6 w-6 shrink-0']" aria-hidden="true" />
                                                         {{ $t(item.name) }}
                                                     </router-link>
                                                     <button
@@ -217,8 +217,8 @@ const route = useRoute()
 
 const navigation = [
     { name: 'dashboard', href: '/dashboard', icon: DashboardIcon },
-    { name: 'openApplications', href: '/open_applications', icon: FileIcon },
-    { name: 'closedApplications', href: '/closed_applications', icon: FileLockedIcon },
+    { name: 'open_applications', href: '/open_applications', icon: FileIcon },
+    { name: 'closed_applications', href: '/closed_applications', icon: FileLockedIcon },
     { name: 'logs', href: '/logs', icon: CommandLineIcon },
 ]
 const selectedItem = ref(false)
