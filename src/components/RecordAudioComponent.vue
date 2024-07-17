@@ -40,7 +40,7 @@ import { ref } from 'vue'
 import { useWaveSurferRecorder } from '@meersagor/wavesurfer-vue'
 import AudioComponentForRecording from "@/components/UI/AudioComponentForRecording.vue";
 
-const emit = defineEmits(['updateAudio'])
+const emit = defineEmits(['updateAudio', 'clearAudio'])
 
 const containerRef = ref(null)
 const options = ref({
@@ -62,6 +62,7 @@ const { startRecording, stopRecording, currentTime, isRecording } = useWaveSurfe
 const messages = ref({});
 const clear = () => {
     messages.value = {}
+    emit('clearAudio')
 }
 
 const stopHandler = async () => {
