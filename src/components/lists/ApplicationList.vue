@@ -95,9 +95,12 @@
                                     </div>
                                     <div v-else>-</div>
                                 </td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">. . .</td>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
-                                <td class="whitespace-nowrap py-4 pl-3 pr-4 flex justify-end gap-2 text-sm sm:pr-6">
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                    <AudioComponent v-if="application.audio" :src="'http://localhost:8512' + application.audio.contentUrl"/>
+                                    <p v-else>. . .</p>
+                                </td>
+                                <td class="whitespace-nowrap pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
+                                <td class="whitespace-nowrap py-4 pl-3 pr-4 flex items-center justify-end gap-2 text-sm sm:pr-6">
                                     <button v-if="userStore.isDeclorant" class="group" @click="addResponse(application.id)">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-green-500 group-hover:text-green-600">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -144,6 +147,7 @@ import {useDeleteStore} from "@/stores/delete.js";
 import DeleteDialog from "@/components/dialogs/DeleteDialog.vue";
 import {usePhotoStore} from "@/stores/photo.js";
 import PhotoDialog from "@/components/dialogs/PhotoDialog.vue";
+import AudioComponent from "@/components/AudioComponent.vue";
 
 const applicationStore = useApplicationStore()
 const packagingTypeStore = usePackagingTypeStore()
