@@ -50,6 +50,7 @@
             <BaseImagesUploadInput
                 @upload-images="uploadImages"
             />
+            <RecordAudioComponent @updateAudio="update" />
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
                     @click="createApplication"
@@ -80,6 +81,7 @@ import BaseTextArea from "@/components/UI/BaseTextArea.vue";
 import {usePackagingTypeStore} from "@/stores/modules/packagingType.js";
 import {useMediaObjectStore} from "@/stores/modules/mediaObject.js";
 import BaseImagesUploadInput from "@/components/UI/BaseImagesUploadInput.vue";
+import RecordAudioComponent from "@/components/RecordAudioComponent.vue";
 
 const applicationStore = useApplicationStore()
 const dialogStore = useDialogStore()
@@ -89,6 +91,11 @@ const toast = useToast()
 const { t } = useI18n()
 const isLoading = ref(false)
 const pictures = ref([])
+const audio = ref(null)
+
+const update = blob => {
+    audio.value = blob
+}
 
 const validationSchema = object({
     name: string().required(t('empty')).max(50, t('maxStrValue') + ' 50'),
@@ -123,6 +130,9 @@ const uploadImages = (files) => {
 
 const createApplication = handleSubmit(async application => {
     isLoading.value = true
+    const formData = new FormData();
+    formData.append('file', new File([audio.value], 'record.webm', { type: audio.type, lastModified: Date.now() }));
+    await mediaObjectStore.pushFile(formData)
 
     const applicationData = {
         name: application.name,
@@ -130,7 +140,8 @@ const createApplication = handleSubmit(async application => {
         volume: +application.volume.replaceAll(' ', ''),
         weight: +application.weight.replaceAll(' ', ''),
         loadNumber: application.loadNumber,
-        packagingType: application.packagingType
+        packagingType: application.packagingType,
+        audio: mediaObjectStore.getFile['@id']
     }
 
     if (pictures.value.length) {
