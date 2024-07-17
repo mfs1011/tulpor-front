@@ -96,8 +96,8 @@
                                     <div v-else>-</div>
                                 </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
-                                    <AudioComponent v-if="application.audio" :src="'http://localhost:8512' + application.audio.contentUrl"/>
-                                    <p v-else>. . .</p>
+                                    <AudioComponent v-if="application.audio" :src="baseUrl + application.audio.contentUrl"/>
+                                    <p v-else>-</p>
                                 </td>
                                 <td class="whitespace-nowrap pl-4 pr-3 text-sm font-medium text-gray-900">{{ formatDateWithTime(application.createdAt) }}</td>
                                 <td class="whitespace-nowrap py-4 pl-3 pr-4 flex items-center justify-end gap-2 text-sm sm:pr-6">

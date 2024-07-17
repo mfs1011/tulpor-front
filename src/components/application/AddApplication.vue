@@ -50,7 +50,7 @@
             <BaseImagesUploadInput
                 @upload-images="uploadImages"
             />
-            <RecordAudioComponent @updateAudio="update" />
+            <RecordAudioComponent @updateAudio="update" @clear-audio="clear" />
             <div class="flex flex-col md:flex-row gap-4 lg:gap-6">
                 <BaseButton
                     @click="createApplication"
@@ -97,6 +97,10 @@ const update = blob => {
     audio.value = blob
 }
 
+const clear = () => {
+    audio.value = null
+}
+
 const validationSchema = object({
     name: string().required(t('empty')).max(50, t('maxStrValue') + ' 50'),
     description: string().required(t('empty')),
@@ -130,9 +134,6 @@ const uploadImages = (files) => {
 
 const createApplication = handleSubmit(async application => {
     isLoading.value = true
-    const formData = new FormData();
-    formData.append('file', new File([audio.value], 'record.webm', { type: audio.type, lastModified: Date.now() }));
-    await mediaObjectStore.pushFile(formData)
 
     const applicationData = {
         name: application.name,
@@ -141,7 +142,6 @@ const createApplication = handleSubmit(async application => {
         weight: +application.weight.replaceAll(' ', ''),
         loadNumber: application.loadNumber,
         packagingType: application.packagingType,
-        audio: mediaObjectStore.getFile['@id']
     }
 
     if (pictures.value.length) {
@@ -151,6 +151,13 @@ const createApplication = handleSubmit(async application => {
             await mediaObjectStore.pushFile(picture)
             applicationData.images.push(mediaObjectStore.getFile['@id'])
         }
+    }
+
+    if (audio.value) {
+        const formData = new FormData();
+        formData.append('file', new File([audio.value], 'record.webm', { type: audio.type, lastModified: Date.now() }));
+        await mediaObjectStore.pushFile(formData)
+        applicationData.audio = mediaObjectStore.getFile['@id']
     }
 
     applicationStore.pushApplication(applicationData)

@@ -22,7 +22,6 @@ const audio = ref(null);
 const isPlaying = ref(false);
 
 const togglePlay = () => {
-    console.log(audio)
     if (audio.value.paused) {
         audio.value.play();
         isPlaying.value = true;
